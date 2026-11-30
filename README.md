@@ -117,24 +117,9 @@ Debian/Ubuntu), `ld`, `objcopy`, `python3`, and optionally `qemu-system-i386`
 - **[docs/BUILD.md](docs/BUILD.md)** — build, run, verify the image, drive the
   shell headlessly, and test the exception path
 
-## Roadmap
-
-1. ~~IDT and exception handling~~ — done
-2. ~~PIC remap and PIT~~ — done
-3. ~~PS/2 keyboard driver~~ — done, IRQ-driven
-4. ~~ATA PIO driver~~ — done, with an embedded FAT12 fallback
-5. ~~FAT12/FAT16/FAT32 read-only filesystem~~ — done
-6. ~~**`brash`** — the Asbestos SHell~~ — cwd-aware prompt and `cd`/`ls`/`cat`
-7. Write support and loadable modules
-
 ## License
 
 GNU General Public License v3.0. See [LICENSE](LICENSE).
 
 The bitmap font in `src/font8x16.h` is derived from Terminus Bold and is
-distributed under the SIL Open Font License, Version 1.1. See
-[LICENSES/JetBrainsMono-OFL.txt](LICENSES/JetBrainsMono-OFL.txt).
-
----
-
-*Built from the BIOS up, one `int` at a time. Now with more attitude.*
+distributed under the SIL Open Font License, version 1.1
