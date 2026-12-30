@@ -71,44 +71,6 @@ Debian/Ubuntu), `ld`, `objcopy`, `python3`, and optionally `qemu-system-i386`
   rasterised from Terminus Bold 16px and licensed under the SIL OFL 1.1
   *I like Terminus.*
 
-## Project structure
-
-```
-├── build.sh            — Build pipeline; produces build/os.img
-├── src/
-│   ├── boot.asm        — Stage 1 boot sector
-│   ├── stage2.asm      — Disk load, VBE setup, GDT, protected-mode entry
-│   ├── entry32.asm     — 32-bit entry, BSS zeroing, C call
-│   ├── kernel.c        — Kernel entry: validate BootInfo, start console and brash
-│   ├── console.c       — VBE framebuffer 80×25 console
-│   ├── console.h
-│   ├── boot_info.h     — BootInfo passed from stage 2 to the kernel
-│   ├── font8x16.h      — Terminus 8×16 bitmap
-│   ├── serial.c        — COM1 output for testing
-│   ├── serial.h
-│   ├── string.c        — Freestanding memory/string helpers
-│   ├── string.h
-│   ├── io.h            — Port I/O, CPU helpers, control-register reads
-│   ├── types32.h       — Fixed-width types
-│   ├── idt.c           — IDT setup, exception names, C dispatcher
-│   ├── idt.h           — IDT API and trap-frame layout
-│   ├── isr.asm         — 256 exception stubs and isr_common
-│   ├── panic.c         — Panic screen and serial fault report
-│   ├── panic.h
-│   ├── keyboard.c      — Polled PS/2 keyboard, scancode set 1
-│   ├── keyboard.h
-│   ├── shell.c         — brash: line editor, parser, manners gate, built-ins
-│   ├── shell.h
-│   └── linker32.ld     — Links the kernel at 1 MiB
-├── docs/
-│   ├── DOCS.md        — Architecture, boot path, console, IDT, keyboard, brash
-│   └── BUILD.md        — Build, run, shell, and headless test instructions
-├── LICENSES/
-│   └── JetBrainsMono-OFL.txt — SIL OFL 1.1 text for the bitmap font
-├── LICENSE
-└── asbestos.svg
-```
-
 ## Documentation
 
 - **[docs/DOCS.md](docs/DOCS.md)** — memory and disk layout, boot sequence,
